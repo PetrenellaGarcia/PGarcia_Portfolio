@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+  <head>
+    <title>AppSheet Solutions — Petrenella Garcia</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <meta name="description" content="AppSheet solutions for QR-based inventory inspection and personal budget tracking, powered by Google Sheets and Apps Script.">
+    <link rel="icon" type="image/png" href="images/myLogo.png">
+    <link rel="shortcut icon" type="image/png" href="images/myLogo.png">
+    <link rel="apple-touch-icon" href="images/myLogo.png">
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('theme');
+          var theme = saved === 'light' || saved === 'dark'
+            ? saved
+            : (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+          document.documentElement.setAttribute('data-theme', theme);
+        } catch (e) {
+          document.documentElement.setAttribute('data-theme', 'dark');
+        }
+      })();
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Instrument+Serif:ital@0;1&family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/open-iconic-bootstrap.min.css">
+    <link rel="stylesheet" href="css/animate.css">
+    <link rel="stylesheet" href="css/owl.carousel.min.css">
+    <link rel="stylesheet" href="css/owl.theme.default.min.css">
+    <link rel="stylesheet" href="css/magnific-popup.css">
+    <link rel="stylesheet" href="css/aos.css">
+    <link rel="stylesheet" href="css/ionicons.min.css">
+    <link rel="stylesheet" href="css/flaticon.css">
+    <link rel="stylesheet" href="css/icomoon.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/custom.css?v=43">
+  </head>
+  <body class="case-page" data-spy="scroll" data-target=".site-navbar-target" data-offset="300">
+
+    <nav class="navbar navbar-expand-lg navbar-dark ftco_navbar ftco-navbar-light site-navbar-target" id="ftco-navbar">
+      <div class="container">
+        <a class="navbar-brand" href="index.html">Peth<span class="brand-mark">.</span></a>
+        <div class="navbar-actions">
+          <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Switch to light mode" title="Toggle light / dark mode">
+            <span class="theme-toggle__icon theme-toggle__icon--moon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 14.5A8.5 8.5 0 0 1 9.5 3 7 7 0 1 0 21 14.5z"/></svg>
+            </span>
+            <span class="theme-toggle__icon theme-toggle__icon--sun" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+            </span>
+          </button>
+          <button class="nav-burger" type="button" id="nav-burger" aria-controls="mobile-drawer" aria-expanded="false" aria-label="Open menu">
+            <span class="nav-burger__lines" aria-hidden="true"></span>
+            <span class="nav-burger__label"></span>
+          </button>
+        </div>
+        <div class="collapse navbar-collapse d-none d-lg-flex" id="ftco-nav">
+          <ul class="navbar-nav nav ml-auto">
+            <li class="nav-item"><a href="index.html#home-section" class="nav-link"><span>Home</span></a></li>
+            <li class="nav-item"><a href="index.html#about-section" class="nav-link"><span>About</span></a></li>
+            <li class="nav-item"><a href="index.html#resume-section" class="nav-link"><span>Experience</span></a></li>
+            <li class="nav-item"><a href="index.html#services-section" class="nav-link"><span>Services</span></a></li>
+            <li class="nav-item"><a href="index.html#skills-section" class="nav-link"><span>Skills</span></a></li>
+            <li class="nav-item"><a href="index.html#projects-section" class="nav-link"><span>Projects</span></a></li>
+            <li class="nav-item"><a href="index.html#contact-section" class="nav-link"><span>Contact</span></a></li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <div class="nav-overlay" id="nav-overlay" hidden></div>
+    <aside class="mobile-drawer" id="mobile-drawer" aria-hidden="true" aria-label="Mobile navigation">
+      <div class="mobile-drawer__header">
+        <a class="navbar-brand" href="index.html">Peth<span class="brand-mark">.</span></a>
+        <button type="button" class="mobile-drawer__close" id="nav-close" aria-label="Close menu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+      </div>
+      <div class="mobile-drawer__intro">
+        <p class="mobile-drawer__role">Full Stack Developer</p>
+        <p class="mobile-drawer__tag">Building modern &amp; responsive web experiences.</p>
+      </div>
+      <ul class="mobile-drawer__nav">
+        <li><a href="index.html#home-section" class="mobile-drawer__link"><span>Home</span></a></li>
+        <li><a href="index.html#about-section" class="mobile-drawer__link"><span>About</span></a></li>
+        <li><a href="index.html#resume-section" class="mobile-drawer__link"><span>Experience</span></a></li>
+        <li><a href="index.html#services-section" class="mobile-drawer__link"><span>Services</span></a></li>
+        <li><a href="index.html#skills-section" class="mobile-drawer__link"><span>Skills</span></a></li>
+        <li><a href="index.html#projects-section" class="mobile-drawer__link is-active"><span>Projects</span></a></li>
+        <li><a href="index.html#contact-section" class="mobile-drawer__link"><span>Contact</span></a></li>
+      </ul>
+      <a href="PetrenellaGarcia_CV.pdf" class="mobile-drawer__cv" download><span>Download CV</span></a>
+      <div class="mobile-drawer__connect">
+        <p class="mobile-drawer__connect-label">Let's connect</p>
+        <div class="mobile-drawer__socials">
+          <a href="https://github.com/PetrenellaGarcia" target="_blank" rel="noopener noreferrer" class="mobile-drawer__social"><span>GitHub</span></a>
+          <a href="https://www.linkedin.com/in/petrenella-g-9b460b245" target="_blank" rel="noopener noreferrer" class="mobile-drawer__social"><span>LinkedIn</span></a>
+          <a href="mailto:garciapetrenella@gmail.com" class="mobile-drawer__social"><span>Email</span></a>
+        </div>
+      </div>
+      <div class="mobile-drawer__footer">
+        <p class="mobile-drawer__status"><span class="mobile-drawer__pulse" aria-hidden="true"></span> Available for work</p>
+        <p class="mobile-drawer__location">Philippines</p>
+      </div>
+    </aside>
+
+    <section class="case-hero">
+      <div class="case-hero__media" style="background-image: url('images/project-6.jpg');" aria-hidden="true"></div>
+      <div class="container case-hero__inner">
+        <p class="case-hero__crumb">
+          <a href="index.html">Home</a>
+          <span>/</span>
+          <a href="index.html#projects-section">Projects</a>
+          <span>/</span>
+          <span>AppSheet</span>
+        </p>
+        <p class="case-hero__eyebrow">AppSheet · Google Sheets · Apps Script</p>
+        <h1 class="case-hero__title">AppSheet Solutions</h1>
+        <p class="case-hero__lead">Two Google Workspace apps in one case study: QR-based inventory inspection for transformers, and a mobile budget tracker with live Sheets dashboards.</p>
+        <div class="case-hero__row">
+          <a href="index.html#projects-section" class="case-hero__back">← Back to projects</a>
+          <div class="case-hero__tags"><span>AppSheet</span><span>Google Sheets</span><span>Apps Script</span><span>QR</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="case-meta">
+      <div class="container">
+        <div class="case-meta__grid">
+          <div>
+            <span class="case-meta__label">Apps</span>
+            <strong>Inventory · Budget Tracker</strong>
+          </div>
+          <div>
+            <span class="case-meta__label">Platform</span>
+            <strong>AppSheet mobile + web</strong>
+          </div>
+          <div>
+            <span class="case-meta__label">Database</span>
+            <strong>Google Sheets</strong>
+          </div>
+          <div>
+            <span class="case-meta__label">Automation</span>
+            <strong>Google Apps Script</strong>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="case-body appsheet-page">
+      <div class="container">
+        <nav class="appsheet-jump" aria-label="AppSheet projects">
+          <a href="#inventory-app">01 · QR Inventory Inspection</a>
+          <a href="#budget-app">02 · Budget Tracker</a>
+        </nav>
+
+        <!-- ========== APP 01: INVENTORY ========== -->
+        <article class="appsheet-block" id="inventory-app">
+          <div class="appsheet-block__badge">App 01</div>
+          <div class="case-overview">
+            <div class="case-overview__copy">
+              <h2>QR-Based Inventory Inspection &amp; Monitoring</h2>
+              <p>A mobile inspection system for transformers that uses AppSheet QR scanning, Google Sheets as the cloud database, and Apps Script for printable reports, batch printing, and print-queue automation.</p>
+              <p>Inspectors scan a QR code, auto-fill model and job details, complete a digital checklist with photos, and sync everything to Sheets in real time — including print status and inspection history.</p>
+              <div class="case-hero__tags" style="margin-top:1rem;">
+                <span>AppSheet</span><span>Google Sheets</span><span>Apps Script</span><span>QR Scan</span>
+              </div>
+            </div>
+            <a href="images/appsheet/inventory/datatable.png" class="case-overview__shot image-popup">
+              <img src="images/appsheet/inventory/datatable.png" alt="Inventory data table">
+              <span>Inspection data table</span>
+            </a>
+          </div>
+
+          <div class="case-features">
+            <div class="case-features__head">
+              <h2>Key features</h2>
+              <p>From QR scan to printable PTI forms — built for field inspectors and office print queues.</p>
+            </div>
+            <div class="case-features__grid">
+              <article class="case-feature">
+                <span class="case-feature__n">01</span>
+                <h3>Secure inventory access</h3>
+                <p>Single-user AppSheet access with a mobile-friendly UI, realtime sync, and centralized inventory records.</p>
+              </article>
+              <article class="case-feature">
+                <span class="case-feature__n">02</span>
+                <h3>QR code integration</h3>
+                <p>Scan with the phone camera to retrieve transformer info, auto-populate forms, and reduce manual encoding errors.</p>
+              </article>
+              <article class="case-feature">
+                <span class="case-feature__n">03</span>
+                <h3>Inspection checklist</h3>
+                <p>Digital checks for KVA, stickers, accessories, decals, polarity, oil leak/level, bushings, dirty tank, remarks, inspector, and timestamp.</p>
+              </article>
+              <article class="case-feature">
+                <span class="case-feature__n">04</span>
+                <h3>Sheets monitoring</h3>
+                <p>Track QR number, model, JO number, status, inspector, date/time, week, remarks, pictures, and print status in one database.</p>
+              </article>
+              <article class="case-feature">
+                <span class="case-feature__n">05</span>
+                <h3>Printable reports &amp; batch print</h3>
+                <p>Apps Script builds print-ready inspection forms with QR, ambient temp/humidity, and company layout — plus multi-record batch printing.</p>
+              </article>
+              <article class="case-feature">
+                <span class="case-feature__n">06</span>
+                <h3>Print queue &amp; status</h3>
+                <p>Queue selected records for printing with visual status: green ready, red printed once, yellow reprinted.</p>
+              </article>
+              <article class="case-feature">
+                <span class="case-feature__n">07</span>
+                <h3>Auto extraction &amp; history</h3>
+                <p>App formulas pull model, JO, serial, and product code from QR data. Sheets keep full inspection and print history.</p>
+              </article>
+              <article class="case-feature">
+                <span class="case-feature__n">08</span>
+                <h3>Search, photos &amp; sync</h3>
+                <p>Filter by QR, model, JO, date, or week. Capture photos, auto-timestamp inspections, and sync AppSheet changes to Sheets instantly.</p>
+              </article>
+            </div>
+          </div>
+
+          <div class="appsheet-roles">
+            <h3>Technology roles</h3>
+            <div class="appsheet-roles__grid">
+              <div>
+                <span>AppSheet</span>
+                <p>QR scanning, mobile inspection forms, image capture, search, and realtime data entry.</p>
+              </div>
+              <div>
+                <span>Google Sheets</span>
+                <p>Central DB for PTI records, print queue, raw data, specs, completion, history, and summaries.</p>
+              </div>
+              <div>
+                <span>Apps Script</span>
+                <p>Report generation, print queue population, batch printing, QR processing, and status updates.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="case-gallery">
+            <div class="case-gallery__head">
+              <div>
+                <p class="case-gallery__eyebrow">Inventory screens</p>
+                <h2>Interface gallery</h2>
+                <p>Click any screen to enlarge.</p>
+              </div>
+            </div>
+            <div class="case-gallery__stage">
+              <a href="images/appsheet/inventory/datatable.png" class="image-popup case-shot case-shot--hero" title="Data table">
+                <span class="case-shot__media"><img src="images/appsheet/inventory/datatable.png" alt="Data table"></span>
+                <span class="case-shot__meta"><span class="case-shot__label">Data table</span><span class="case-shot__hint">Enlarge</span></span>
+              </a>
+              <div class="case-gallery__stack">
+                <a href="images/appsheet/inventory/gsheets.png" class="image-popup case-shot" title="Google Sheets">
+                  <span class="case-shot__media"><img src="images/appsheet/inventory/gsheets.png" alt="Google Sheets"></span>
+                  <span class="case-shot__meta"><span class="case-shot__label">Google Sheets</span><span class="case-shot__hint">Enlarge</span></span>
+                </a>
+                <a href="images/appsheet/inventory/add%20info.png" class="image-popup case-shot" title="Add info">
+                  <span class="case-shot__media"><img src="images/appsheet/inventory/add%20info.png" alt="Add info"></span>
+                  <span class="case-shot__meta"><span class="case-shot__label">Add info</span><span class="case-shot__hint">Enlarge</span></span>
+                </a>
+              </div>
+            </div>
+            <div class="case-gallery__rail appsheet-gallery__rail--short">
+              <a href="images/appsheet/inventory/automatic%20printing.png" class="image-popup case-shot" title="Automatic printing">
+                <span class="case-shot__media"><img src="images/appsheet/inventory/automatic%20printing.png" alt="Automatic printing"></span>
+                <span class="case-shot__meta"><span class="case-shot__label">Printing</span><span class="case-shot__hint">Enlarge</span></span>
+              </a>
+              <a href="images/appsheet/inventory/trigger.png" class="image-popup case-shot" title="Automation trigger">
+                <span class="case-shot__media"><img src="images/appsheet/inventory/trigger.png" alt="Automation trigger"></span>
+                <span class="case-shot__meta"><span class="case-shot__label">Automation</span><span class="case-shot__hint">Enlarge</span></span>
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <!-- ========== APP 02: BUDGET ========== -->
+        <article class="appsheet-block" id="budget-app">
+          <div class="appsheet-block__badge">App 02</div>
+          <div class="case-overview case-overview--budget">
+            <div class="case-overview__copy">
+              <h2>Budget Tracker System</h2>
+              <p>A mobile and web budget app built with AppSheet and Google Sheets. Users log daily expenses, plan monthly category budgets, and see live status, totals, and charts without manual calculations.</p>
+              <p>Every entry syncs to Sheets instantly. Formulas and charts compute remaining budget, overspending, savings, and monthly spending patterns across dedicated month worksheets.</p>
+              <div class="case-hero__tags" style="margin-top:1rem;">
+                <span>AppSheet</span><span>Google Sheets</span><span>Charts</span><span>Formulas</span>
+              </div>
+            </div>
+            <a href="images/appsheet/budget%20tracker/phone%20add.png" class="image-popup budget-phone budget-phone--feature" title="Mobile expense entry">
+              <span class="budget-phone__device">
+                <span class="budget-phone__notch" aria-hidden="true"></span>
+                <span class="budget-phone__screen">
+                  <img src="images/appsheet/budget%20tracker/phone%20add.png" alt="Budget tracker mobile form">
+                </span>
+                <span class="budget-phone__bar" aria-hidden="true"></span>
+              </span>
+              <span class="budget-phone__caption">Mobile expense entry</span>
+            </a>
+          </div>
+
+          <div class="case-features">
+            <div class="case-features__head">
+              <h2>Key features</h2>
+              <p>Daily logging, category budgets, and visual monthly finance insights.</p>
+            </div>
+            <div class="case-features__grid">
+              <article class="case-feature">
+                <span class="case-feature__n">01</span>
+                <h3>Daily expense recording</h3>
+                <p>Mobile-friendly forms capture date, category, description, amount, and remarks in one tap.</p>
+              </article>
+              <article class="case-feature">
+                <span class="case-feature__n">02</span>
+                <h3>Expense categorization</h3>
+                <p>Predefined categories like groceries, transport, bills, rent, savings, investments, insurance, family, and more.</p>
+              </article>
+              <article class="case-feature">
+                <span class="case-feature__n">03</span>
+                <h3>Monthly budget planning</h3>
+                <p>Assign a monthly budget per category, then compare allocation vs actual spending automatically.</p>
+              </article>
+              <article class="case-feature">
+                <span class="case-feature__n">04</span>
+                <h3>Budget status monitoring</h3>
+                <p>See whether spending is within budget, at the limit, or exceeded — plus remaining budget detection.</p>
+              </article>
+              <article class="case-feature">
+                <span class="case-feature__n">05</span>
+                <h3>Realtime sync &amp; search</h3>
+                <p>AppSheet entries sync to Sheets instantly. Search by date, category, description, or amount.</p>
+              </article>
+              <article class="case-feature">
+                <span class="case-feature__n">06</span>
+                <h3>Dashboard &amp; auto compute</h3>
+                <p>Monthly tables and formulas calculate totals, savings, category spend, and budget utilization.</p>
+              </article>
+              <article class="case-feature">
+                <span class="case-feature__n">07</span>
+                <h3>Expense visualization</h3>
+                <p>Doughnut charts for category share and bar charts comparing spend across categories.</p>
+              </article>
+              <article class="case-feature">
+                <span class="case-feature__n">08</span>
+                <h3>Monthly history &amp; savings</h3>
+                <p>Separate worksheets for each month, dedicated savings tracking, cloud storage, and financial reporting.</p>
+              </article>
+            </div>
+          </div>
+
+          <div class="appsheet-roles">
+            <h3>Technology roles</h3>
+            <div class="appsheet-roles__grid">
+              <div>
+                <span>AppSheet</span>
+                <p>Mobile/web expense entry, transaction management, search, and realtime financial sync.</p>
+              </div>
+              <div>
+                <span>Google Sheets</span>
+                <p>Stores expenses, monthly budgets, dashboards, history, and savings records in the cloud.</p>
+              </div>
+              <div>
+                <span>Formulas &amp; Charts</span>
+                <p>Auto totals, budget vs actual, savings math, doughnut and bar visualizations.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="case-gallery case-gallery--budget">
+            <div class="case-gallery__head">
+              <div>
+                <p class="case-gallery__eyebrow">Budget screens</p>
+                <h2>Interface gallery</h2>
+                <p>Click any screen to enlarge.</p>
+              </div>
+            </div>
+            <div class="budget-phones">
+              <a href="images/appsheet/budget%20tracker/phone%20add.png" class="image-popup budget-phone" title="Add expense">
+                <span class="budget-phone__device">
+                  <span class="budget-phone__notch" aria-hidden="true"></span>
+                  <span class="budget-phone__screen">
+                    <img src="images/appsheet/budget%20tracker/phone%20add.png" alt="Add expense">
+                  </span>
+                  <span class="budget-phone__bar" aria-hidden="true"></span>
+                </span>
+                <span class="budget-phone__caption">Add expense</span>
+              </a>
+              <a href="images/appsheet/budget%20tracker/table.png" class="image-popup budget-phone" title="Expense table">
+                <span class="budget-phone__device">
+                  <span class="budget-phone__notch" aria-hidden="true"></span>
+                  <span class="budget-phone__screen">
+                    <img src="images/appsheet/budget%20tracker/table.png" alt="Expense table">
+                  </span>
+                  <span class="budget-phone__bar" aria-hidden="true"></span>
+                </span>
+                <span class="budget-phone__caption">Expense table</span>
+              </a>
+              <a href="images/appsheet/budget%20tracker/gsheets.png" class="image-popup budget-phone" title="Sheets dashboard">
+                <span class="budget-phone__device">
+                  <span class="budget-phone__notch" aria-hidden="true"></span>
+                  <span class="budget-phone__screen">
+                    <img src="images/appsheet/budget%20tracker/gsheets.png" alt="Sheets dashboard">
+                  </span>
+                  <span class="budget-phone__bar" aria-hidden="true"></span>
+                </span>
+                <span class="budget-phone__caption">Sheets dashboard</span>
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <div class="case-cta">
+          <div>
+            <h2>Two AppSheet apps, one Google Workspace stack</h2>
+            <p>QR inventory inspection for the field, and a budget tracker for everyday finance — both synced through Sheets.</p>
+          </div>
+          <a href="index.html#projects-section" class="btn btn-primary py-3 px-4">View more projects</a>
+        </div>
+      </div>
+    </section>
+
+<a href="PetrenellaGarcia_CV.pdf" class="cv-float" download aria-label="Download CV">
+      <span class="cv-float__icon" aria-hidden="true"></span>
+      <span class="cv-float__label">Download CV</span>
+    </a>
+
+    <footer class="site-footer" id="site-footer">
+      <div class="container">
+        <div class="site-footer__grid">
+          <div class="site-footer__brand">
+            <a href="index.html" class="site-footer__logo">Peth<span>.</span></a>
+            <p class="site-footer__bio">Full Stack Developer &amp; UI/UX Designer building useful products with care for both interface and architecture.</p>
+            <div class="site-footer__socials">
+              <a href="https://github.com/PetrenellaGarcia" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.48 2 2 6.58 2 12.26c0 4.52 2.87 8.35 6.84 9.7.5.1.68-.22.68-.48 0-.24-.01-.87-.01-1.7-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.5-1.11-1.5-.91-.64.07-.63.07-.63 1 .07 1.53 1.06 1.53 1.06.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.37-2.22-.26-4.55-1.14-4.55-5.07 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.31.1-2.73 0 0 .84-.27 2.75 1.05A9.3 9.3 0 0 1 12 7.1c.85 0 1.71.12 2.51.35 1.91-1.32 2.75-1.05 2.75-1.05.55 1.42.2 2.47.1 2.73.64.72 1.03 1.63 1.03 2.75 0 3.94-2.34 4.8-4.57 5.06.36.32.68.94.68 1.9 0 1.37-.01 2.47-.01 2.81 0 .27.18.59.69.48A10.27 10.27 0 0 0 22 12.26C22 6.58 17.52 2 12 2z"/></svg>
+              </a>
+              <a href="https://www.linkedin.com/in/petrenella-g-9b460b245" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.94 6.5A2.44 2.44 0 1 1 6.94 1.6a2.44 2.44 0 0 1 0 4.9zM4.75 8.75h4.38V22H4.75V8.75zM13.03 8.75h4.2v1.8h.06c.58-1.1 2-2.26 4.12-2.26 4.4 0 5.21 2.9 5.21 6.67V22h-4.38v-5.9c0-1.41-.03-3.22-1.96-3.22-1.97 0-2.27 1.54-2.27 3.12V22h-4.38V8.75z"/></svg>
+              </a>
+              <a href="mailto:garciapetrenella@gmail.com" aria-label="Email">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 8l9 6 9-6"/></svg>
+              </a>
+            </div>
+          </div>
+          <div class="site-footer__col">
+            <h3 class="site-footer__heading">Explore</h3>
+            <ul class="site-footer__links">
+              <li><a href="index.html#home-section">Home</a></li>
+              <li><a href="index.html#about-section">About</a></li>
+              <li><a href="index.html#services-section">Services</a></li>
+              <li><a href="index.html#projects-section">Projects</a></li>
+              <li><a href="index.html#contact-section">Contact</a></li>
+            </ul>
+          </div>
+          <div class="site-footer__col">
+            <h3 class="site-footer__heading">Services</h3>
+            <ul class="site-footer__links">
+              <li><a href="index.html#services-section">UI / UX Design</a></li>
+              <li><a href="index.html#services-section">Frontend Development</a></li>
+              <li><a href="index.html#services-section">Full Stack Apps</a></li>
+              <li><a href="index.html#services-section">Web Design</a></li>
+              <li><a href="index.html#services-section">Product Interfaces</a></li>
+            </ul>
+          </div>
+          <div class="site-footer__col">
+            <h3 class="site-footer__heading">Get in touch</h3>
+            <ul class="site-footer__contact">
+              <li>
+                <span class="site-footer__ico" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s7-4.5 7-11a7 7 0 10-14 0c0 6.5 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
+                </span>
+                <span>Calapan City, Oriental Mindoro</span>
+              </li>
+              <li>
+                <span class="site-footer__ico" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 16.9v2a2 2 0 01-2.2 2 19.8 19.8 0 01-8.6-3.1 19.5 19.5 0 01-6-6A19.8 19.8 0 013.1 4.2 2 2 0 015 2h2a2 2 0 012 1.7c.1.9.3 1.8.6 2.6a2 2 0 01-.5 2.1L8 9.5a16 16 0 006.5 6.5l1.1-1.1a2 2 0 012.1-.5c.8.3 1.7.5 2.6.6A2 2 0 0122 16.9z"/></svg>
+                </span>
+                <a href="tel:+639561365581">+63 956 136 5581</a>
+              </li>
+              <li>
+                <span class="site-footer__ico" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 8l9 6 9-6"/></svg>
+                </span>
+                <a href="mailto:garciapetrenella@gmail.com">garciapetrenella@gmail.com</a>
+              </li>
+            </ul>
+          </div>
+        </div>
+        <div class="site-footer__bottom">
+          <p>© <span id="footer-year">2026</span> Petrenella Garcia. All rights reserved.</p>
+          <a href="#ftco-navbar" class="site-footer__top">Back to top</a>
+        </div>
+      </div>
+    </footer>
+
+    <div id="ftco-loader" class="show fullscreen"><svg class="circular" width="48px" height="48px"><circle class="path-bg" cx="24" cy="24" r="22" fill="none" stroke-width="4" stroke="#eeeeee"/><circle class="path" cx="24" cy="24" r="22" fill="none" stroke-width="4" stroke-miterlimit="10" stroke="#F96D00"/></svg></div>
+
+    <script src="js/jquery.min.js"></script>
+    <script src="js/jquery-migrate-3.0.1.min.js"></script>
+    <script src="js/popper.min.js"></script>
+    <script src="js/bootstrap.min.js"></script>
+    <script src="js/jquery.easing.1.3.js"></script>
+    <script src="js/jquery.waypoints.min.js"></script>
+    <script src="js/jquery.stellar.min.js"></script>
+    <script src="js/owl.carousel.min.js"></script>
+    <script src="js/jquery.magnific-popup.min.js"></script>
+    <script src="js/aos.js"></script>
+    <script src="js/jquery.animateNumber.min.js"></script>
+    <script src="js/scrollax.min.js"></script>
+    <script src="js/main.js?v=9"></script>
+  </body>
+</html>

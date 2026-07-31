@@ -212,31 +212,42 @@ if (typeof AOS !== 'undefined') {
 	skillBars();
 
 	var carousel = function() {
-		if (!$('.home-slider').length) {
-			return;
+		if ($('.home-slider').length) {
+			$('.home-slider').owlCarousel({
+				loop:true,
+				autoplay: true,
+				margin:0,
+				animateOut: 'fadeOut',
+				animateIn: 'fadeIn',
+				nav:false,
+				autoplayHoverPause: false,
+				items: 1,
+				navText : ["<span class='ion-md-arrow-back'></span>","<span class='ion-chevron-right'></span>"],
+				responsive:{
+					0:{ items:1 },
+					600:{ items:1 },
+					1000:{ items:1 }
+				}
+			});
 		}
-		$('.home-slider').owlCarousel({
-	    loop:true,
-	    autoplay: true,
-	    margin:0,
-	    animateOut: 'fadeOut',
-	    animateIn: 'fadeIn',
-	    nav:false,
-	    autoplayHoverPause: false,
-	    items: 1,
-	    navText : ["<span class='ion-md-arrow-back'></span>","<span class='ion-chevron-right'></span>"],
-	    responsive:{
-	      0:{
-	        items:1
-	      },
-	      600:{
-	        items:1
-	      },
-	      1000:{
-	        items:1
-	      }
-	    }
-		});
+
+		if ($('.projects-carousel').length) {
+			$('.projects-carousel').owlCarousel({
+				loop: true,
+				autoplay: true,
+				autoplayTimeout: 3500,
+				autoplayHoverPause: true,
+				margin: 18,
+				nav: true,
+				dots: true,
+				smartSpeed: 650,
+				navText: ["‹", "›"],
+				responsive: {
+					0: { items: 1 },
+					768: { items: 2 }
+				}
+			});
+		}
 	};
 	carousel();
 
@@ -400,9 +411,61 @@ if (typeof AOS !== 'undefined') {
     fixedContentPos: false
   });
 
+  var footerYear = document.getElementById('footer-year');
+  if (footerYear) {
+    footerYear.textContent = String(new Date().getFullYear());
+  }
 
+  var contactForm = function() {
+    var form = document.getElementById('contact-form');
+    if (!form) return;
 
+    var status = document.getElementById('contact-form-status');
+    var toEmail = 'garciapetrenella@gmail.com';
 
+    form.addEventListener('submit', function(e) {
+      e.preventDefault();
+
+      var name = (document.getElementById('contact-name').value || '').trim();
+      var email = (document.getElementById('contact-email').value || '').trim();
+      var subject = (document.getElementById('contact-subject').value || '').trim();
+      var message = (document.getElementById('contact-message').value || '').trim();
+
+      if (!name || !email || !subject || !message) {
+        if (status) {
+          status.textContent = 'Please fill in all fields.';
+          status.className = 'contact-modern__hint is-error';
+        }
+        return;
+      }
+
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        if (status) {
+          status.textContent = 'Please enter a valid email address.';
+          status.className = 'contact-modern__hint is-error';
+        }
+        return;
+      }
+
+      var body =
+        'Name: ' + name + '\n' +
+        'Email: ' + email + '\n\n' +
+        message;
+
+      var mailto =
+        'mailto:' + encodeURIComponent(toEmail) +
+        '?subject=' + encodeURIComponent(subject) +
+        '&body=' + encodeURIComponent(body);
+
+      if (status) {
+        status.textContent = 'Opening your email app…';
+        status.className = 'contact-modern__hint is-ok';
+      }
+
+      window.location.href = mailto;
+    });
+  };
+  contactForm();
 
 })(jQuery);
 
